@@ -74,13 +74,13 @@ read_program_input(int argc, char const * const *argv) {
   auto args = std::span(argv, size_t(argc));
   if (args.size() != 2) {
     std::println(stderr, "usage: {} input.txt", args[0]);
-    return {};
+    exit(EXIT_SUCCESS);
   }
 
   std::ifstream infile(args[1]);
   if (!infile.is_open()) {
     std::println(stderr, "couldn't open file {}", args[1]);
-    return {};
+    exit(EXIT_FAILURE);
   }
 
   std::vector<std::string> lines;

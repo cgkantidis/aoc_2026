@@ -96,8 +96,8 @@ struct std::hash<std::pair<T, U>>
 {
   std::size_t
   operator()(std::pair<T, U> const &pair) const noexcept {
-    std::size_t h1 = std::hash<std::size_t>{}(pair.first);
-    std::size_t h2 = std::hash<std::size_t>{}(pair.second);
+    std::size_t h1 = std::hash<std::size_t>{}(static_cast<std::size_t>(pair.first));
+    std::size_t h2 = std::hash<std::size_t>{}(static_cast<std::size_t>(pair.second));
 
     std::size_t ret_val = 0;
     hash_combine(ret_val, h1, h2);
